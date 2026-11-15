@@ -5,23 +5,23 @@ import { careers } from "./careers";
 const appIcons = import.meta.glob("./assets/apps/*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 
 // 공개 문서(docs-dev-notes/yunseong-apps/apps)가 있는 앱만 링크한다
-const DOC_APPS = new Set(["lottomate", "lunar", "qrscanner", "diding", "moduta", "fxrate"]);
+const DOC_APPS = new Set(["lottomate", "lunar", "qrscanner", "diding", "moduta", "fxrate", "airtalk"]);
 
 export const apps = [
-  { name: "로픽", path: "lottomate", desc: "로또 번호 관리, 당첨 확인, 통계, 당첨 푸시 알림. 종이 티켓 느낌의 Paper 컴포넌트로 화면을 통일했습니다.", chips: ["Compose", "Room", "FCM"] },
-  { name: "달의 위상", path: "lunar", desc: "달 위상 대시보드와 달력, 달 이벤트 알림.", chips: ["Compose", "FCM"] },
+  { name: "로픽", path: "lottomate", desc: "저장한 로또 번호를 추첨 뒤 당첨번호와 맞춰 등수를 알려 주는 번호 관리 앱. QR 사진·구매내역 불러오기, 과거 회차 대입, 통계, 즐겨찾기. Play 내부 테스트 중입니다.", chips: ["Compose", "Room", "Firestore", "FCM"] },
+  { name: "달의 위상", path: "lunar", desc: "기기에서 계산하는 달 위상 대시보드와 달력, 슈퍼문 같은 특별한 달 탐구, 달 이벤트 알림. 계산 코드는 공개 SDK 로 분리했습니다.", chips: ["Compose", "FCM"] },
   { name: "Q-Ring", path: "qrscanner", desc: "QR 다중 스캔, 생성, 이력 관리.", chips: ["Compose"] },
-  { name: "디딩", path: "diding", desc: "알람 기반 TODO·일정 관리.", chips: ["Compose"] },
-  { name: "서울버스", path: "moduta", desc: "서울시 버스 실시간 정보와 지도, 서버 프록시를 거친 대기질 정보.", chips: ["Compose"] },
-  { name: "환율", path: "fxrate", desc: "환율 조회와 임계값 알림, 홈 위젯.", chips: ["Compose"] },
-  { name: "airTalk", path: "airtalk", desc: "카카오·네이버·이메일 로그인 채팅 앱. 최대 10명 그룹 대화, 읽음 위치 동기화, 단일 기기 로그인.", chips: ["Compose", "Firebase RTDB", "FCM"] },
+  { name: "디딩", path: "diding", desc: "반복 할 일 관리와 정확한 시각의 알람, 수행률 캘린더.", chips: ["Compose"] },
+  { name: "서울버스", path: "moduta", desc: "서울시 버스·지하철 실시간 정보와 지도, 막차 알림, 홈 위젯, 서버 프록시를 거친 대기질 정보.", chips: ["Compose", "Kakao Map", "Glance"] },
+  { name: "환율", path: "fxrate", desc: "통화별 환율 조회와 금액 환산, 홈 위젯.", chips: ["Compose"] },
+  { name: "airTalk", path: "airtalk", desc: "카카오·네이버·Google·이메일 로그인 채팅 앱. 친구, 최대 10명 그룹 대화, 게시판, 읽음 위치 동기화, 단일 기기 로그인.", chips: ["Compose", "Firestore", "Firebase RTDB", "FCM"] },
 ].map((a) => ({ ...a, url: DOC_APPS.has(a.path) ? `${PROFILE.docsRepo}/tree/main/yunseong-apps/apps/${a.path}` : undefined, image: appIcons[`./assets/apps/${a.path}.png`] as string | undefined }));
 
 // 공개 배포 SDK 목록. 새 SDK 는 이 배열에 항목만 추가한다.
 export const sdks = [
   {
     title: "sdk-kotlin-astro",
-    meta: "lunar · net.plumt.astro:lunar:0.0.1",
+    meta: "lunar · net.plumt.astro:lunar:0.1.0",
     url: "https://github.com/plumt/sdk-kotlin-astro",
     mavenUrl: "https://central.sonatype.com/artifact/net.plumt.astro/lunar",
     desc: "달 위상·음력·월출월몰·24절기를 오프라인으로 계산하는 Kotlin/JVM 라이브러리.",
@@ -29,7 +29,7 @@ export const sdks = [
   },
   {
     title: "sdk-kotlin-image",
-    meta: "image-compress · net.plumt.image:image-compress:0.0.1",
+    meta: "image-compress · net.plumt.image:image-compress:0.1.0",
     url: "https://github.com/plumt/sdk-kotlin-image",
     mavenUrl: "https://central.sonatype.com/artifact/net.plumt.image/image-compress",
     desc: "업로드용 이미지를 메모리 안전하게 줄이고 압축하며, 위치(GPS) 등 메타데이터를 기본으로 제거하는 Android 라이브러리.",
@@ -37,7 +37,7 @@ export const sdks = [
   },
   {
     title: "sdk-kotlin-social-login",
-    meta: "social-login-core · net.plumt.sociallogin:social-login-core:0.0.1",
+    meta: "social-login-core · net.plumt.sociallogin:social-login-core:0.2.0",
     url: "https://github.com/plumt/sdk-kotlin-social-login",
     mavenUrl: "https://central.sonatype.com/namespace/net.plumt.sociallogin",
     desc: "카카오·네이버·Google 로그인을 인터페이스 하나 뒤에 묶어 같은 결과 타입으로 돌려주는 Android 라이브러리.",
@@ -45,11 +45,51 @@ export const sdks = [
   },
   {
     title: "sdk-kotlin-hangul",
-    meta: "hangul · net.plumt.hangul:hangul:0.0.1",
+    meta: "hangul · net.plumt.hangul:hangul:0.1.0",
     url: "https://github.com/plumt/sdk-kotlin-hangul",
     mavenUrl: "https://central.sonatype.com/artifact/net.plumt.hangul/hangul",
     desc: "한글 분해·조합, 초성 검색, 조사, 두벌식 변환, 수 읽기, 가나다 정렬을 제공하는 순수 JVM 라이브러리.",
     chips: ["Kotlin", "JVM", "Maven Central"],
+  },
+  {
+    title: "sdk-kotlin-ads",
+    meta: "ads · net.plumt.ads:ads:0.1.0",
+    url: "https://github.com/plumt/sdk-kotlin-ads",
+    mavenUrl: "https://central.sonatype.com/artifact/net.plumt.ads/ads",
+    desc: "동의(UMP) 수집, 전면·보상형·앱 오프닝 광고, Compose 배너·네이티브 슬롯을 한 벌로 주는 Compose 광고 연동 라이브러리. Google 과 제휴한 공식 라이브러리가 아닙니다.",
+    chips: ["Kotlin", "Android", "Maven Central"],
+  },
+  {
+    title: "sdk-kotlin-deeplink",
+    meta: "deeplink · net.plumt.deeplink:deeplink:0.1.0",
+    url: "https://github.com/plumt/sdk-kotlin-deeplink",
+    mavenUrl: "https://central.sonatype.com/artifact/net.plumt.deeplink/deeplink",
+    desc: "딥링크를 허용 목록으로만 받아들여 스킴·경로·파라미터를 검증하고 발신자를 판정하는 Android 라이브러리.",
+    chips: ["Kotlin", "Android", "Maven Central"],
+  },
+  {
+    title: "sdk-kotlin-time",
+    meta: "time · net.plumt.time:time:0.1.0",
+    url: "https://github.com/plumt/sdk-kotlin-time",
+    mavenUrl: "https://central.sonatype.com/artifact/net.plumt.time/time",
+    desc: "기기 시계를 바꿔도 흔들리지 않도록 NTP·HTTP Date 로 정확한 현재 시각을 얻는 Android 라이브러리.",
+    chips: ["Kotlin", "Android", "Maven Central"],
+  },
+  {
+    title: "sdk-kotlin-permission",
+    meta: "permission · net.plumt.permission:permission:0.1.0",
+    url: "https://github.com/plumt/sdk-kotlin-permission",
+    mavenUrl: "https://central.sonatype.com/artifact/net.plumt.permission/permission",
+    desc: "런타임 권한의 확인, 근거 안내, 요청, 영구 거부 판정, 앱 설정 이동을 한 흐름으로 다루는 Android 라이브러리. Compose 상태와 대화상자는 확장으로 제공합니다.",
+    chips: ["Kotlin", "Android", "Maven Central"],
+  },
+  {
+    title: "sdk-kotlin-qr",
+    meta: "qr-android · net.plumt.qr:qr-android:0.1.0",
+    url: "https://github.com/plumt/sdk-kotlin-qr",
+    mavenUrl: "https://central.sonatype.com/artifact/net.plumt.qr/qr-android",
+    desc: "QR·바코드를 만들고 읽고 내용을 해석하는 Kotlin 라이브러리와 실시간 카메라 스캐너 Compose 컴포넌트.",
+    chips: ["Kotlin", "Android", "Maven Central"],
   },
 ];
 
