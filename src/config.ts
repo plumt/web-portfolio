@@ -1,5 +1,5 @@
-export const SITE_TITLE = '이윤성 | 모바일 앱 개발자';
-export const SITE_DESCRIPTION = '모바일 앱의 기획부터 배포·운영까지 책임지며, AI 개발 자동화로 반복 업무를 줄이는 모바일 앱 개발자 이윤성의 포트폴리오입니다.';
+export const SITE_TITLE = 'plumt | 모바일 앱 개발자';
+export const SITE_DESCRIPTION = '모바일 앱의 기획부터 배포·운영까지 책임지며, AI 개발 자동화로 반복 업무를 줄이는 모바일 앱 개발자 plumt의 포트폴리오입니다.';
 export const GENERATE_SLUG_FROM_TITLE = true
 export const TRANSITION_API = false
 
@@ -15,8 +15,8 @@ export function careerYear(now: Date = new Date()): number {
 }
 
 export const PROFILE = {
-  name: '이윤성',
-  email: 'dldbstjd3210@naver.com',
+  name: 'plumt',
+  email: 'support@plumt.net',
   github: 'https://github.com/plumt',
   velog: 'https://velog.yslee.kr',
   notion: 'https://notion.yslee.kr',
