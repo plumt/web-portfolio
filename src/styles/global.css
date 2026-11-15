@@ -71,7 +71,7 @@ a:focus-visible, .btn:focus-visible, label:focus-visible { outline: 2px solid va
 a.pcard:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
 a.pcard:hover h3 { color: var(--accent); }
 a.pcard:hover h3::after { transform: translate(2px, -2px); color: var(--warm); }
-.pcard .meta { font-size: .85rem; color: var(--muted); padding-top: .25rem; }
+.pcard .meta { font-size: .85rem; color: var(--muted); padding-top: .25rem; overflow-wrap: anywhere; }
 .pcard .body { min-width: 0; }
 .pcard h3 { font-size: 1.25rem; font-weight: 700; display: inline-flex; align-items: baseline; gap: .35rem; letter-spacing: -0.02em; line-height: 1.4; }
 a.pcard h3::after { content: "↗"; font-size: .85rem; color: var(--muted); transition: transform .15s, color .15s; }
