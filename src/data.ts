@@ -12,9 +12,9 @@ export const apps = [
   { name: "달의 위상", path: "lunar", desc: "기기에서 계산하는 달 위상 대시보드와 달력, 슈퍼문 같은 특별한 달 탐구, 달 이벤트 알림. 계산 코드는 공개 SDK 로 분리했습니다.", chips: ["Compose", "FCM"] },
   { name: "Q-Ring", path: "qrscanner", desc: "QR 다중 스캔, 생성, 이력 관리.", chips: ["Compose"] },
   { name: "디딩", path: "diding", desc: "반복 할 일 관리와 정확한 시각의 알람, 수행률 캘린더.", chips: ["Compose"] },
-  { name: "서울버스", path: "moduta", desc: "서울시 버스·지하철 실시간 정보와 지도, 막차 알림, 홈 위젯, 서버 프록시를 거친 대기질 정보.", chips: ["Compose"] },
-  { name: "환율", path: "fxrate", desc: "환율 조회와 임계값 알림, 홈 위젯.", chips: ["Compose"] },
-  { name: "airTalk", path: "airtalk", desc: "카카오·네이버·Google·이메일 로그인 채팅 앱. 친구, 최대 10명 그룹 대화, 게시판, 읽음 위치 동기화, 단일 기기 로그인.", chips: ["Compose", "Firebase RTDB", "FCM"] },
+  { name: "서울버스", path: "moduta", desc: "서울시 버스·지하철 실시간 정보와 지도, 막차 알림, 홈 위젯, 서버 프록시를 거친 대기질 정보.", chips: ["Compose", "Kakao Map", "Glance"] },
+  { name: "환율", path: "fxrate", desc: "통화별 환율 조회와 금액 환산, 홈 위젯.", chips: ["Compose"] },
+  { name: "airTalk", path: "airtalk", desc: "카카오·네이버·Google·이메일 로그인 채팅 앱. 친구, 최대 10명 그룹 대화, 게시판, 읽음 위치 동기화, 단일 기기 로그인.", chips: ["Compose", "Firestore", "Firebase RTDB", "FCM"] },
 ].map((a) => ({ ...a, url: DOC_APPS.has(a.path) ? `${PROFILE.docsRepo}/tree/main/yunseong-apps/apps/${a.path}` : undefined, image: appIcons[`./assets/apps/${a.path}.png`] as string | undefined }));
 
 // 공개 배포 SDK 목록. 새 SDK 는 이 배열에 항목만 추가한다.
