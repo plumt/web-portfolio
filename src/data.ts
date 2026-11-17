@@ -8,7 +8,7 @@ const appIcons = import.meta.glob("./assets/apps/*.png", { eager: true, query: "
 const DOC_APPS = new Set(["lottomate", "lunar", "qrscanner", "diding", "moduta", "fxrate", "airtalk"]);
 
 export const apps = [
-  { name: "로픽", path: "lottomate", desc: "저장한 로또 번호를 추첨 뒤 당첨번호와 맞춰 등수를 알려 주는 번호 관리 앱. QR 사진·구매내역 불러오기, 과거 회차 대입, 통계, 즐겨찾기. Play 내부 테스트 중입니다.", chips: ["Compose", "Room", "Firestore", "FCM"] },
+  { name: "로픽", path: "lottomate", desc: "저장한 로또 번호를 추첨 뒤 당첨번호와 맞춰 등수를 알려 주는 번호 관리 앱. QR 사진·구매내역 불러오기, 과거 회차 대입, 통계, 즐겨찾기. Google Play 에 출시했습니다.", chips: ["Compose", "Room", "Firestore", "FCM"] },
   { name: "루나", path: "lunar", desc: "기기에서 계산하는 달 위상 대시보드와 달력, 슈퍼문 같은 특별한 달 탐구, 달 이벤트 알림. 계산 코드는 공개 SDK 로 분리했습니다.", chips: ["Compose", "FCM"] },
   { name: "큐링", path: "qrscanner", desc: "QR 다중 스캔, 생성, 이력 관리.", chips: ["Compose"] },
   { name: "던잇", path: "diding", desc: "반복 할 일 관리와 정확한 시각의 알람, 수행률 캘린더.", chips: ["Compose"] },
