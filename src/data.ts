@@ -14,6 +14,7 @@ export const apps = [
   { name: "던잇", path: "diding", desc: "반복 할 일 관리와 정확한 시각의 알람, 수행률 캘린더.", chips: ["Compose"] },
   { name: "모두타", path: "moduta", desc: "서울시 버스·지하철 실시간 정보와 지도, 막차 알림, 홈 위젯, 서버 프록시를 거친 대기질 정보.", chips: ["Compose", "Kakao Map", "Glance"] },
   { name: "원레이트", path: "fxrate", desc: "통화별 환율 조회와 금액 환산, 홈 위젯.", chips: ["Compose"] },
+  { name: "소곤", path: "sogon", desc: "틈틈이 쓰는 감정일기. 기분·날씨·사진을 담은 기록을 기기와 서버에서 암호화해 보관하고, 소셜 로그인 동기화, PIN·패턴·생체 잠금, 기록 찾기, 타임캡슐, 쓸수록 자라는 새싹 키우기를 제공합니다.", chips: ["Compose", "Room", "Firestore", "Firebase RTDB", "FCM"] },
   { name: "에어톡", path: "airtalk", desc: "소규모 그룹 채팅 앱. 카카오·네이버·Google·이메일 로그인, 친구, 최대 10명 그룹 대화, 게시판, 읽음 위치 동기화, 단일 기기 로그인.", chips: ["Compose", "Firestore", "Firebase RTDB", "FCM"] },
 ].map((a) => ({ ...a, url: DOC_APPS.has(a.path) ? `${PROFILE.docsRepo}/tree/main/yunseong-apps/apps/${a.path}` : undefined, image: appIcons[`./assets/apps/${a.path}.png`] as string | undefined }));
 
