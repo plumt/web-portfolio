@@ -10,7 +10,7 @@ const DOC_APPS = new Set(["lottomate", "lunar", "qrscanner", "diding", "moduta",
 export const apps = [
   { name: "로픽", path: "lottomate", desc: "저장한 로또 번호를 추첨 뒤 당첨번호와 맞춰 등수를 알려 주는 번호 관리 앱. QR 사진·구매내역 불러오기, 과거 회차 대입, 통계, 즐겨찾기. Google Play 에 출시했습니다.", chips: ["Compose", "Room", "Firestore", "FCM"] },
   { name: "루나", path: "lunar", desc: "기기에서 계산하는 달 위상 대시보드와 달력, 슈퍼문 같은 특별한 달 탐구, 달 이벤트 알림. 계산 코드는 공개 SDK 로 분리했습니다. Google Play 에 출시했습니다.", chips: ["Compose", "FCM"] },
-  { name: "큐링", path: "qrscanner", desc: "QR 스캔·생성·기록 앱. 홈에서 최근 QR 을 티켓으로 보고 스캔·사진 불러오기로 바로 들어갑니다. 전체 화면 스캔은 확대·핀치·손전등을 쓰고, 여러 QR 이 잡히면 터치로 고릅니다. 결과 시트에서 링크를 기기 규칙과 Google Web Risk 로 확인해 세 가지 상태로 알립니다. Web Risk 는 Firebase Functions 를 거치며 앱에 API 키를 두지 않고, 하루 호출 상한을 두며, 조회에 실패하면 안전한 쪽으로 판정합니다. 링크·Wi-Fi·연락처·일정 등 8종 QR 을 만들고 색·로고를 꾸밀 수 있으며 대비가 낮으면 경고합니다. 기록에서 읽은 QR 은 결과 시트로, 만든 QR 은 만든 화면으로 다시 엽니다. 출시 전이며 1.0.2 로 준비 중입니다.", chips: ["Compose", "Firebase Functions", "Google Web Risk"] },
+  { name: "큐링", path: "qrscanner", desc: "QR 스캔·생성·기록 앱. 여러 QR 터치 선택, 확대·손전등 스캔, 기기 규칙과 Google Web Risk(Firebase Functions 경유, 앱에 키 없음)로 하는 링크 안전 확인, 8종 QR 생성과 색·로고 꾸미기. 1.0.2 출시 준비 중입니다.", chips: ["Compose", "Firebase Functions", "Google Web Risk"] },
   { name: "던잇", path: "diding", desc: "반복 할 일 관리와 정확한 시각의 알람, 수행률 캘린더.", chips: ["Compose"] },
   { name: "모두타", path: "moduta", desc: "서울시 버스·지하철 실시간 정보와 지도, 막차 알림, 홈 위젯, 서버 프록시를 거친 대기질 정보.", chips: ["Compose", "Kakao Map", "Glance"] },
   { name: "원레이트", path: "fxrate", desc: "통화별 환율 조회와 금액 환산, 홈 위젯.", chips: ["Compose"] },
