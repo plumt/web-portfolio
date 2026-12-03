@@ -28,7 +28,7 @@
 
 ## 노션 경력 기간 갱신
 
-`.github/workflows/notion-career.yml` 이 매월 1일 00:00 UTC(와 수동 실행)에 `scripts/notion-career.ts` 를 돈다. 노션 이력서의 "총 경력 N년 N개월"과 재직 중 회사의 근무 기간 표기를 이번 달 기준으로 고친다. 노션 토큰은 GitHub Actions 시크릿으로 넣고, 대상 페이지는 워크플로 파일에서 지정한다.
+`.github/workflows/notion-career.yml` 이 매월 1일 00:00 UTC(와 수동 실행)에 `scripts/notion-career.ts` 를 돈다. 노션 이력서의 "총 경력 N년 N개월"과 재직 중 회사의 근무 기간 표기를 이번 달 기준으로 고친다. 노션 토큰(`NOTION_TOKEN`)과 대상 페이지 ID(`NOTION_PAGE_ID`)는 GitHub Actions 시크릿으로 넣는다.
 
 경력 구간은 스크립트 위쪽 `CAREERS` 배열이다. 이직·퇴사로 경력이 바뀌면 이 배열과 `src/config.ts` 의 `CAREER_START` 를 함께 확인한다.
 

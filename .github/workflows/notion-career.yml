@@ -19,4 +19,4 @@ jobs:
       - run: node --experimental-strip-types scripts/notion-career.ts
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_PAGE_ID: 3fc3c82d6b3081ae921cd4d3fd596b53
+          NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
