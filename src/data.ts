@@ -16,6 +16,7 @@ export const apps = [
   { name: "원레이트", path: "fxrate", desc: "통화별 환율 조회와 금액 환산, 홈 위젯.", chips: ["Compose"] },
   { name: "소곤", path: "sogon", desc: "틈틈이 쓰는 감정일기. 기분 5단계와 2,000자 글, 시간·날씨(기상청, 대략적 위치)와 사진 3장을 기록하고, 기기와 서버에서 AES-256-GCM 으로 암호화해 Google·카카오·네이버 로그인으로 동기화합니다. PIN·패턴·생체 잠금, 달력, 돌아보기 통계, 기록 찾기, 타임캡슐, 1년 동안 자라는 새싹과 정원, AdMob 광고를 담았습니다. 출시 준비 중이며 개발 빌드만 배포된 상태입니다.", chips: ["Compose", "Room", "Firestore", "Firebase RTDB", "FCM", "AdMob"] },
   { name: "에어톡", path: "airtalk", desc: "소규모 그룹 채팅 앱. 카카오·네이버·Google·이메일 로그인, 친구, 최대 10명 그룹 대화, 게시판, 읽음 위치 동기화, 단일 기기 로그인.", chips: ["Compose", "Firestore", "Firebase RTDB", "FCM"] },
+  { name: "트래비", path: "travy", desc: "링크로 초대한 친구·가족끼리 여행 준비물과 일자별 갈 곳을 같이 정하는 앱. Google·카카오·네이버 로그인, 공용·내 준비물과 템플릿, 일자별 장소 검색, 방장 넘기기, 함께한 사람 초대. 출시 준비 중이며 개발 빌드만 배포된 상태입니다.", chips: ["Compose", "Firestore", "Firebase RTDB", "FCM", "AdMob"] },
 ].map((a) => ({ ...a, url: DOC_APPS.has(a.path) ? `${PROFILE.docsRepo}/tree/main/yunseong-apps/apps/${a.path}` : undefined, image: appIcons[`./assets/apps/${a.path}.png`] as string | undefined }));
 
 // 공개 배포 SDK 목록. 새 SDK 는 이 배열에 항목만 추가한다.
